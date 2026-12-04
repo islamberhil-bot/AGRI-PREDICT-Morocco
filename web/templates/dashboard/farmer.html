@@ -1,0 +1,291 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<section class="agri-home-hero">
+<div class="agri-slideshow" aria-hidden="true">
+    <div class="agri-slide slide-one"></div>
+    <div class="agri-slide slide-two"></div>
+    <div class="agri-slide slide-three"></div>
+    <div class="agri-slide slide-four"></div>
+</div>
+
+    <div class="agri-hero-content">
+        <span class="editorial-label">
+            AGRICULTURE MAROCAINE
+        </span>
+
+        <h1>La terre d'aujourd'hui,<br>les récoltes de demain.</h1>
+
+        <p>
+            Explorez les cultures du Maroc, découvrez
+            les particularités de votre territoire et
+            préparez votre saison agricole.
+        </p>
+
+        <a class="action-button"
+           href="{% url 'prediction_create' %}">
+            Estimer ma production
+        </a>
+    </div>
+</section>
+
+<section class="editorial-intro">
+    <span class="editorial-label">NOTRE AGRICULTURE</span>
+
+    <h2>Une terre, des territoires, des cultures.</h2>
+
+    <p>
+        Des plaines agricoles du Gharb aux territoires
+        du Saïss, du Tadla et du Souss, le Maroc dispose
+        d'une grande diversité agricole. Le climat,
+        les précipitations et les caractéristiques
+        de chaque territoire influencent les récoltes.
+    </p>
+</section>
+
+<section class="culture-grid">
+
+    <article class="culture-card">
+        <img src="{% static 'images/cereals.jpg' %}"
+             alt="Champ de céréales">
+        <div class="culture-content">
+            <span class="editorial-label">GRANDES CULTURES</span>
+            <h3>Les céréales</h3>
+            <p>
+                Le blé tendre, le blé dur et l'orge
+                occupent une place importante dans
+                l'agriculture marocaine.
+            </p>
+        </div>
+    </article>
+
+    
+<article class="culture-card">
+    <img src="{% static 'images/orchard.jpg' %}"
+         alt="Verger d'agrumes">
+    <div class="culture-content">
+        <span class="editorial-label">PATRIMOINE AGRICOLE</span>
+        <h3>L'arboriculture fruiti&egrave;re</h3>
+        <p>
+            Des vergers d'agrumes du Souss aux plantations
+            d'oliviers du nord, l'arboriculture contribue
+            &agrave; la richesse des productions agricoles marocaines.
+        </p>
+    </div>
+</article>
+
+
+    <article class="culture-card">
+        <img src="{% static 'images/oilseeds.jpg' %}"
+             alt="Champ de tournesols">
+        <div class="culture-content">
+            <span class="editorial-label">CULTURES INDUSTRIELLES</span>
+            <h3>Les oléagineux</h3>
+            <p>
+                Le tournesol et les autres cultures
+                oléagineuses participent à la
+                diversification des productions.
+            </p>
+        </div>
+    </article>
+
+</section>
+
+<section class="territory-section">
+
+    <div>
+        <span class="editorial-label">LES TERRITOIRES</span>
+        <h2>Découvrez le Maroc agricole</h2>
+        <p>
+            Explorez les principaux territoires agricoles
+            et leurs particularités.
+        </p>
+
+        <div class="territory-item">
+            <strong>Gharb</strong>
+            <p>Céréales et cultures irriguées.</p>
+        </div>
+
+        <div class="territory-item">
+            <strong>Saïss</strong>
+            <p>Céréales, oléiculture et arboriculture.</p>
+        </div>
+
+        <div class="territory-item">
+            <strong>Tadla</strong>
+            <p>Grandes cultures et agriculture irriguée.</p>
+        </div>
+
+        <div class="territory-item">
+            <strong>Souss</strong>
+            <p>Maraîchage et agrumiculture.</p>
+        </div>
+    </div>
+
+    <div id="morocco-map"></div>
+
+</section>
+
+<section class="season-banner">
+    <div>
+        <h2>Préparez votre prochaine saison.</h2>
+        <p>
+            Explorez le rendement potentiel de votre culture
+            selon un scénario climatique historique.
+        </p>
+    </div>
+
+    <a class="action-button"
+       href="{% url 'prediction_create' %}">
+        Nouvelle estimation
+    </a>
+</section>
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const map = L.map("morocco-map").setView([32.2, -6.5], 6);
+
+
+fetch("{% static 'maps/agri-map.geojson' %}")
+    .then(response => {
+        if (!response.ok) throw new Error("Map unavailable");
+        return response.json();
+    })
+    .then(data => {
+
+        L.geoJSON(data, {
+            style: {
+                color: "#899A82",
+                weight: 1,
+                fillColor: "#D9E5C9",
+                fillOpacity: 1
+            }
+        }).addTo(map);
+
+        map.attributionControl.addAttribution("Natural Earth");
+
+    })
+    .catch(() => {
+        console.error("Local map unavailable");
+    });
+
+
+const territories = [
+    [34.26, -6.58, "Gharb"],
+    [33.92, -5.35, "Saïss"],
+    [32.34, -6.36, "Tadla"],
+    [30.45, -9.15, "Souss"]
+];
+
+territories.forEach(([lat, lon, name]) => {
+    L.circleMarker([lat, lon], {
+        radius: 9,
+        color: "#244B35",
+        fillColor: "#81945C",
+        fillOpacity: 0.9
+    }).addTo(map).bindPopup(name);
+});
+
+// Interactive city markers
+
+const cities = [
+    [34.0209, -6.8416, "Rabat"],
+    [33.5731, -7.5898, "Casablanca"],
+    [31.6295, -7.9811, "Marrakech"],
+    [34.0331, -5.0003, "Fes"],
+    [33.8935, -5.5473, "Meknes"],
+    [35.7595, -5.8340, "Tanger"],
+    [30.4278, -9.5981, "Agadir"],
+    [32.3373, -6.3498, "Beni Mellal"],
+    [31.9616, -6.5711, "Azilal"],
+    [34.2610, -6.5802, "Kenitra"],
+    [34.6814, -1.9086, "Oujda"],
+    [32.2994, -9.2372, "Safi"],
+    [30.9335, -6.9370, "Ouarzazate"],
+    [33.2316, -8.5007, "El Jadida"],
+    [35.5889, -5.3626, "Tetouan"],
+    [32.8811, -6.9063, "Khouribga"],
+    [31.5085, -9.7595, "Essaouira"],
+    [30.4703, -8.8769, "Taroudant"],
+    [28.9870, -10.0574, "Guelmim"],
+    [27.1536, -13.2033, "Laayoune"],
+    [23.6848, -15.9570, "Dakhla"]
+];
+
+const initialCenter = map.getCenter();
+const initialZoom = map.getZoom();
+
+map.setMinZoom(4);
+map.setMaxZoom(12);
+
+map.dragging.enable();
+map.scrollWheelZoom.enable();
+map.touchZoom.enable();
+map.doubleClickZoom.enable();
+
+if (!map.zoomControl) {
+    L.control.zoom({position: "topright"}).addTo(map);
+}
+
+const cityLayer = L.layerGroup().addTo(map);
+
+function displayCities() {
+
+    cityLayer.clearLayers();
+
+    cities.forEach(([lat, lon, name]) => {
+
+        if (
+            map.getZoom() < 7 &&
+            !["Rabat", "Casablanca", "Marrakech", "Fes",
+              "Agadir", "Tanger", "Oujda", "Laayoune",
+              "Dakhla"].includes(name)
+        ) return;
+
+        L.circleMarker([lat, lon], {
+            radius: 4,
+            color: "#244B35",
+            fillColor: "#244B35",
+            fillOpacity: 1,
+            pane: "markerPane"
+        })
+        .bindTooltip(name, {
+            permanent: true,
+            direction: "right",
+            className: "city-label"
+        })
+        .addTo(cityLayer);
+    });
+}
+
+displayCities();
+map.on("zoomend", displayCities);
+
+const resetControl = L.control({position: "topright"});
+
+resetControl.onAdd = function() {
+
+    const button = L.DomUtil.create("button", "map-reset");
+
+    button.type = "button";
+    button.textContent = "Recentrer";
+
+    L.DomEvent.disableClickPropagation(button);
+
+    button.onclick = () => {
+        map.setView(initialCenter, initialZoom);
+    };
+
+    return button;
+};
+
+resetControl.addTo(map);
+</script>
+
+{% endblock %}

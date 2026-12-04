@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AGRI-PREDICT Morocco</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            AGRI-PREDICT
+            <small>MOROCCO</small>
+        </div>
+
+        <div class="sidebar-label">ESPACE AGRICOLE</div>
+
+        <a href="{% url 'farmer_dashboard' %}"
+           class="{% if request.resolver_match.url_name == 'farmer_dashboard' %}active{% endif %}">
+            Vue générale
+        </a>
+
+        <a href="{% url 'prediction_create' %}"
+           class="{% if request.resolver_match.url_name == 'prediction_create' %}active{% endif %}">
+            Nouvelle estimation
+        </a>
+
+        <a href="{% url 'prediction_history' %}"
+           class="{% if request.resolver_match.url_name == 'prediction_history' %}active{% endif %}">
+            Historique
+        </a>
+
+        {% if user.is_staff %}
+        <div class="sidebar-label">ADMINISTRATION</div>
+        <a href="{% url 'admin_dashboard' %}">Gestion MLOps</a>
+        {% endif %}
+
+        <div class="sidebar-label">MON COMPTE</div>
+<a href="{% url 'account_settings' %}">
+    Mes informations
+</a>
+
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Déconnexion</button>
+        </form>
+
+    </aside>
+
+    <main class="dashboard-main">
+        <header class="topbar">
+            <strong>Plateforme agricole</strong>
+
+            <div style="display:flex;align-items:center;gap:12px">
+                <span>{{ user.username }}</span>
+                <div class="user-avatar">
+                    {{ user.username|first|upper }}
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-content">
+
+            {% for message in messages %}
+            <div class="message {{ message.tags }}">
+                {{ message }}
+            </div>
+            {% endfor %}
+
+            {% block content %}{% endblock %}
+
+        </div>
+    </main>
+
+</div>
+<script src="{% static 'js/animations.js' %}"></script>
+</body>
+</html>

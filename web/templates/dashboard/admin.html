@@ -1,0 +1,180 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<span class="editorial-label">ADMINISTRATION & MLOPS</span>
+
+<h1>Centre de supervision</h1>
+
+<p>Suivi de la plateforme et du modele agricole.</p>
+
+
+<section class="content-panel admin-section">
+    <h2>Gestion de la plateforme</h2>
+
+    <div class="management-grid">
+
+        <a href="{% url 'admin:auth_user_changelist' %}">
+            <span>01 / UTILISATEURS</span>
+            <h3>Gestion des agriculteurs</h3>
+            <p>Comptes, activation, suspension et suppression.</p>
+        </a>
+
+        <a href="{% url 'admin:predictions_prediction_changelist' %}">
+            <span>02 / ESTIMATIONS</span>
+            <h3>Historique global</h3>
+            <p>Consulter les estimations de la plateforme.</p>
+        </a>
+
+        <a href="{% url 'admin:predictions_farm_changelist' %}">
+            <span>03 / EXPLOITATIONS</span>
+            <h3>Exploitations agricoles</h3>
+            <p>Gestion des exploitations enregistrees.</p>
+        </a>
+
+        <a href="{% url 'admin:accounts_profile_changelist' %}">
+            <span>04 / PROFILS</span>
+            <h3>Informations personnelles</h3>
+            <p>Consultation et gestion des profils.</p>
+        </a>
+
+    </div>
+</section>
+<div class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-label">Agriculteurs inscrits</div>
+        <div class="stat-value">{{ user_count }}</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Estimations realisees</div>
+        <div class="stat-value">{{ prediction_count }}</div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Observations agricoles</div>
+        <div class="stat-value">
+            {{ health.dataset_records|default_if_none:"Indisponible" }}
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Statut API</div>
+        <div class="stat-value">{{ health.status }}</div>
+    </div>
+
+</div>
+
+<section class="content-panel admin-section">
+    <div class="panel-header">
+        <h2>Modele de production</h2>
+        <span>Random Forest - FLAML V1</span>
+    </div>
+
+    <div class="metrics-grid">
+        {% for key,value in metrics.items %}
+        <div class="metric-item">
+            <span>{{ key|upper }}</span>
+            <strong>{{ value }}</strong>
+        </div>
+        {% empty %}
+        <p>Metriques indisponibles.</p>
+        {% endfor %}
+    </div>
+
+    <div class="notice">
+        Prototype academique. Les performances globales
+        ne garantissent pas la precision par culture
+        ou par exploitation.
+    </div>
+</section>
+
+{% for comparison in comparisons %}
+<section class="content-panel admin-section">
+    <h2>{{ comparison.name }}</h2>
+    <div class="table-wrap">
+        {{ comparison.table|safe }}
+    </div>
+</section>
+{% endfor %}
+
+<section class="content-panel admin-section">
+    <h2>Evaluation du modele</h2>
+
+    <div class="analysis-grid">
+        <img src="{% static 'images/mlops/01_actual_vs_predicted.png' %}"
+             alt="Valeurs reelles et estimees">
+
+        <img src="{% static 'images/mlops/02_residual_distribution.png' %}"
+             alt="Distribution des erreurs">
+
+        <img src="{% static 'images/mlops/03_mae_by_crop.png' %}"
+             alt="Erreurs par culture">
+    </div>
+</section>
+
+<section class="content-panel admin-section">
+
+    <h2>Explicabilite SHAP et LIME</h2>
+
+    <div class="analysis-grid">
+        <img src="{% static 'images/mlops/01_shap_importance.png' %}"
+             alt="Importance des variables SHAP">
+
+        <img src="{% static 'images/mlops/02_shap_beeswarm.png' %}"
+             alt="Distribution SHAP">
+
+        <img src="{% static 'images/mlops/03_shap_waterfall.png' %}"
+             alt="Explication individuelle">
+
+        <img src="{% static 'images/mlops/05_lime_explanation.png' %}"
+             alt="Explication LIME">
+    </div>
+
+    <p>Ces graphiques expliquent le modele, sans etablir de causalite.</p>
+
+</section>
+
+<section class="content-panel admin-section">
+
+    <div class="panel-header">
+        <h2>Dernieres estimations</h2>
+        <a class="action-button" href="/admin/">
+            Gestion des comptes
+        </a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Utilisateur</th>
+                    <th>Culture</th>
+                    <th>Province</th>
+                    <th>Rendement</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in recent_predictions %}
+                <tr>
+                    <td>{{ item.user.username }}</td>
+                    <td>{{ item.crop }}</td>
+                    <td>{{ item.province }}</td>
+                    <td>{{ item.predicted_yield_t_ha|floatformat:3 }}</td>
+                    <td>{{ item.created_at|date:"d/m/Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5">Aucune estimation.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

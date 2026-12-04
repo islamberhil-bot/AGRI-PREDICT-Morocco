@@ -62,3 +62,23 @@ reports/*
 !reports/evaluation/
 reports/evaluation/*
 !reports/evaluation/final_metrics.json
+
+# Django
+*.sqlite3
+web/media/
+web/staticfiles/
+
+# React Native
+node_modules/
+.expo/
+dist/
+mobile/.env
+mobile/.env.*
+
+# Large generated map
+web/static/maps/countries.geojson
+
+# Local credentials
+.env
+.env.*
+

@@ -1,0 +1,195 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Nouvelle estimation</h1>
+<p class="subtitle" style="text-align:left">
+    Renseignez les caractéristiques de votre scénario agricole.
+</p>
+
+<section class="content-panel">
+
+    <div class="panel-header">
+        <h2>Informations agricoles</h2>
+    </div>
+
+    <form method="post" id="prediction-form">
+        {% csrf_token %}
+        {{ form.errors }}
+
+        <div class="prediction-grid">
+
+            <div>
+                <label for="region">Région</label>
+                <select id="region" name="region" required>
+                    <option value="">Choisir une région</option>
+                    {% for region in regions %}
+                    <option value="{{ region }}">{{ region }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div>
+                <label for="province">Province</label>
+                <select id="province" name="province" required disabled>
+                    <option value="">Choisir une province</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="crop">Culture</label>
+                <select id="crop" name="crop" required disabled>
+                    <option value="">Choisir une culture</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="year">Année climatique de référence</label>
+                <select id="year" name="climate_reference_year" required disabled>
+                    <option value="">Choisir une année</option>
+                </select>
+            </div>
+
+            <div>
+                <label for="area">Superficie en hectares</label>
+                <input type="number" id="area" name="area_ha"
+                       min="0.0001" max="100000" step="any"
+                       placeholder="Exemple : 10" required>
+            </div>
+
+        </div>
+
+        <div id="options-error" role="alert"></div>
+
+        <div class="notice">
+            L'année sélectionnée correspond à une campagne
+            climatique historique. Il ne s'agit pas d'une
+            prévision météorologique future.
+        </div>
+
+        <div class="form-actions">
+            <button id="submit-btn" class="action-button"
+                    type="submit" disabled>
+                Calculer mon rendement
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+<script>
+const region = document.getElementById("region");
+const province = document.getElementById("province");
+const crop = document.getElementById("crop");
+const year = document.getElementById("year");
+const submit = document.getElementById("submit-btn");
+const errorBox = document.getElementById("options-error");
+
+const cropLabels = {
+    soft_wheat: "Blé tendre",
+    durum_wheat: "Blé dur",
+    barley: "Orge",
+    maize: "Maïs",
+    sugar_beet: "Betterave sucrière",
+    sugar_cane: "Canne à sucre",
+    sunflower: "Tournesol",
+    olive: "Olive",
+    lentil: "Lentille",
+    chickpea: "Pois chiche"
+};
+
+function reset(select, placeholder) {
+    select.replaceChildren(new Option(placeholder, ""));
+    select.disabled = true;
+    submit.disabled = true;
+}
+
+async function loadOptions(resource, params, select, placeholder) {
+
+    reset(select, placeholder);
+    errorBox.textContent = "";
+
+    const query = new URLSearchParams(params).toString();
+
+    try {
+        const response = await fetch(`/options/${resource}/?${query}`);
+
+        if (!response.ok) {
+            throw new Error("API unavailable");
+        }
+
+        const items = await response.json();
+
+        for (const item of items) {
+            const label = cropLabels[item] || String(item).replaceAll("_", " ");
+            select.add(new Option(label, item));
+        }
+
+        select.disabled = items.length === 0;
+
+    } catch(error) {
+        errorBox.textContent =
+            "Impossible de charger les données. Veuillez réessayer.";
+        errorBox.className = "message error";
+    }
+}
+
+region.addEventListener("change", async () => {
+    reset(province, "Choisir une province");
+    reset(crop, "Choisir une culture");
+    reset(year, "Choisir une année");
+
+    if(region.value) {
+        await loadOptions(
+            "provinces",
+            {region: region.value},
+            province,
+            "Choisir une province"
+        );
+    }
+});
+
+province.addEventListener("change", async () => {
+    reset(crop, "Choisir une culture");
+    reset(year, "Choisir une année");
+
+    if(province.value) {
+        await loadOptions(
+            "crops",
+            {region: region.value, province: province.value},
+            crop,
+            "Choisir une culture"
+        );
+    }
+});
+
+crop.addEventListener("change", async () => {
+    reset(year, "Choisir une année");
+
+    if(crop.value) {
+        await loadOptions(
+            "years",
+            {
+                region: region.value,
+                province: province.value,
+                crop: crop.value
+            },
+            year,
+            "Choisir une année"
+        );
+    }
+});
+
+year.addEventListener("change", () => {
+    submit.disabled = !year.value;
+});
+
+document.getElementById("prediction-form").addEventListener("submit", () => {
+    submit.disabled = true;
+    submit.textContent = "Calcul en cours...";
+});
+</script>
+
+{% endblock %}
+

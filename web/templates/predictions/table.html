@@ -1,0 +1,40 @@
+﻿{% if predictions %}
+<div class="table-wrap">
+<table>
+    <thead>
+        <tr>
+            <th>Culture</th>
+            <th>Province</th>
+            <th>Année</th>
+            <th>Superficie</th>
+            <th>Rendement</th>
+            <th>Production</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in predictions %}
+        <tr>
+            <td>{{ item.crop }}</td>
+            <td>{{ item.province|capfirst }}</td>
+            <td>{{ item.climate_reference_year }}</td>
+            <td>{{ item.area_ha|floatformat:2 }} ha</td>
+            <td>{{ item.predicted_yield_t_ha|floatformat:3 }} t/ha</td>
+            <td>{{ item.estimated_production_t|floatformat:2 }} t</td>
+            <td>{{ item.created_at|date:"d/m/Y" }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="empty-state">
+    <h3>Aucune estimation enregistrée</h3>
+    <p>Réalisez votre première estimation agricole.</p>
+
+    <a class="action-button" href="{% url 'prediction_create' %}">
+        Commencer
+    </a>
+</div>
+{% endif %}

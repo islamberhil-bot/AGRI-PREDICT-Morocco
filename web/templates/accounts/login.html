@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Connexion | AGRI-PREDICT Morocco</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="auth-page">
+<div class="auth-layout">
+    <main class="auth-panel">
+        <div class="auth-content">
+            <div class="brand">
+                AGRI-PREDICT
+                <small>MOROCCO</small>
+            </div>
+
+            <h1>Bienvenue</h1>
+            <p class="subtitle">
+                Connectez-vous à votre espace agricole.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                {% include 'accounts/fields.html' %}
+                <button class="btn-primary" type="submit">
+                    Se connecter
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Nouveau sur AGRI-PREDICT ?
+                <a href="{% url 'register' %}">Créer un compte</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="panorama-caption">
+        <h2>Cultiver aujourd'hui. Préparer demain.</h2>
+        <p>Plateforme d’aide à la décision agricole au service des exploitants marocains.</p>
+        <div class="panorama-note">Vue panoramique agricole • données, prédiction et accompagnement</div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,898 @@
+﻿.dashboard-layout {
+    display: grid;
+    grid-template-columns: 245px minmax(0,1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    background: #244B35;
+    color: #fff;
+    padding: 30px 18px;
+}
+
+.sidebar-brand {
+    font-size: 20px;
+    font-weight: 750;
+    margin: 0 12px 42px;
+}
+
+.sidebar-brand small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #BDCDB2;
+    margin-top: 7px;
+}
+
+.sidebar a,
+.sidebar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 14px 16px;
+    margin-bottom: 7px;
+    border-radius: 6px;
+    color: #F1F5EE;
+    background: transparent;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.sidebar a:hover,
+.sidebar button:hover,
+.sidebar a.active {
+    background: rgba(255,255,255,.12);
+}
+
+.sidebar-label {
+    margin: 25px 16px 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #B9CBB0;
+}
+
+.dashboard-main {
+    min-width: 0;
+    background: #F5F4EE;
+}
+
+.topbar {
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-bottom: 1px solid #DFE3DB;
+}
+
+.user-avatar {
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    background: #E4EBDC;
+    border-radius: 50%;
+    color: #244B35;
+    font-weight: bold;
+}
+
+.dashboard-content {
+    padding: 28px 30px;
+    max-width: 1600px;
+    margin: auto;
+}
+
+.dashboard-content h1 {
+    text-align: left;
+    font-size: 29px;
+    margin: 0 0 8px;
+}
+
+.dashboard-hero {
+    padding: 38px;
+    background:
+        linear-gradient(90deg, rgba(25,57,37,.95), rgba(25,57,37,.25)),
+        url("../images/agriculture.jpg") center/cover;
+    border-radius: 10px;
+    color: white;
+    min-height: 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.dashboard-hero h2 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.dashboard-hero p {
+    max-width: 460px;
+    line-height: 1.6;
+    color: #E8EFE4;
+}
+
+.action-button {
+    display: inline-block;
+    background: #244B35;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 20px;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.dashboard-hero .action-button {
+    background: #F4E8C9;
+    color: #244B35;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.stat-card,
+.content-panel {
+    background: white;
+    border: 1px solid #DFE3DB;
+    border-radius: 8px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(36,75,53,.03);
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #68756B;
+}
+
+.stat-value {
+    font-size: 27px;
+    font-weight: 700;
+    color: #244B35;
+    margin-top: 13px;
+}
+
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.panel-header h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #E7E9E2;
+    font-size: 13px;
+}
+
+th {
+    color: #68756B;
+    background: #F5F7F2;
+    font-weight: 600;
+}
+
+.prediction-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.prediction-grid select,
+.prediction-grid input {
+    width: 100%;
+    background: white;
+    border: 1px solid #D9E1D4;
+    padding: 13px;
+    border-radius: 6px;
+    font: inherit;
+    color: #26332B;
+}
+
+.form-actions {
+    margin-top: 25px;
+}
+
+.notice {
+    background: #F4EFD9;
+    border-left: 3px solid #B39B55;
+    color: #65582E;
+    padding: 14px 18px;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 20px 0;
+}
+
+.message {
+    padding: 15px;
+    background: #E8F0E3;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.message.error {
+    background: #FCECEA;
+    color: #9A3434;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px 15px;
+    color: #68756B;
+}
+
+@media(max-width: 1050px) {
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 750px) {
+    .dashboard-layout {
+        display: block;
+    }
+    .sidebar {
+        padding: 18px;
+    }
+    .sidebar-brand {
+        margin: 0 0 16px;
+    }
+    .dashboard-content {
+        padding: 18px;
+    }
+    .prediction-grid {
+        grid-template-columns: 1fr;
+    }
+    .dashboard-hero {
+        padding: 24px;
+    }
+}
+
+/* Agricultural editorial homepage */
+
+.agri-home-hero {
+    min-height: 430px;
+    border-radius: 12px;
+    background:
+        linear-gradient(90deg, rgba(18,43,28,.88), rgba(18,43,28,.08)),
+        url("../images/morocco-fields.jpg") center/cover;
+    background-color: #244B35;
+    display: flex;
+    align-items: center;
+    padding: 48px;
+    color: white;
+}
+
+.agri-hero-content {
+    max-width: 650px;
+}
+
+.editorial-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    color: #81945C;
+}
+
+.agri-home-hero .editorial-label {
+    color: #DCE8C5;
+}
+
+.agri-home-hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 4vw, 55px);
+    font-weight: 400;
+    line-height: 1.14;
+    color: white;
+    margin: 20px 0;
+    letter-spacing: -1px;
+}
+
+.agri-home-hero p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 500px;
+    color: #F0F3EB;
+}
+
+.agri-home-hero .action-button {
+    margin-top: 15px;
+    background: #F0E6CB;
+    color: #244B35;
+}
+
+.editorial-intro {
+    padding: 48px 0 28px;
+    max-width: 850px;
+}
+
+.editorial-intro h2,
+.territory-section h2,
+.season-banner h2 {
+    font-family: Georgia, serif;
+    font-size: 32px;
+    font-weight: 400;
+    margin: 13px 0;
+}
+
+.editorial-intro p,
+.culture-content p,
+.territory-section p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #657066;
+}
+
+.culture-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 24px;
+}
+
+.culture-card {
+    background: white;
+    border: 1px solid #DFE3DB;
+    border-radius: 9px;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+}
+
+.culture-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(36,75,53,.10);
+}
+
+.culture-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    background: #E3E9D8;
+}
+
+.culture-content {
+    padding: 24px;
+}
+
+.culture-content h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    margin: 12px 0;
+    color: #244B35;
+}
+
+.territory-section {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 40px;
+    margin-top: 50px;
+    padding: 30px;
+    border: 1px solid #DFE3DB;
+    border-radius: 10px;
+    background: #FFFFFF;
+}
+
+.territory-item {
+    padding: 13px 0;
+    border-bottom: 1px solid #E4E8DE;
+}
+
+.territory-item strong {
+    color: #244B35;
+}
+
+.territory-item p {
+    margin: 5px 0 0;
+}
+
+#morocco-map {
+    min-height: 460px;
+    border-radius: 7px;
+    background: #E3E9D8;
+    z-index: 0;
+}
+
+.season-banner {
+    margin: 32px 0;
+    background: #244B35;
+    color: white;
+    padding: 32px;
+    border-radius: 9px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.season-banner p {
+    color: #DCE5D3;
+    line-height: 1.6;
+}
+
+.season-banner .action-button {
+    background: #F0E6CB;
+    color: #244B35;
+    white-space: nowrap;
+}
+
+@media(max-width: 1000px) {
+    .culture-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .territory-section {
+        grid-template-columns: 1fr;
+    }
+
+    .season-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .agri-home-hero {
+        padding: 25px;
+    }
+}
+
+
+/* Agricultural estimation report */
+
+.result-heading {
+    margin: 15px 0 30px;
+}
+
+.result-heading h1 {
+    margin: 14px 0;
+    font-size: 34px;
+}
+
+.result-heading p {
+    color: #68756B;
+}
+
+.result-kpis {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.result-primary {
+    background: #244B35;
+    border-radius: 10px;
+    padding: 28px;
+    color: white;
+}
+
+.result-primary strong {
+    display: block;
+    font-size: 45px;
+    margin: 16px 0;
+}
+
+.result-primary small {
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.result-primary p {
+    color: #DCE5D3;
+    font-size: 13px;
+}
+
+.result-detail-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+}
+
+.result-detail-grid h2 {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+#result-map {
+    height: 350px;
+    border-radius: 7px;
+    background: #E3E9D8;
+    z-index: 0;
+}
+
+.map-note {
+    font-size: 12px;
+    color: #68756B;
+    line-height: 1.6;
+}
+
+.climate-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #E4E8DE;
+}
+
+.climate-item span {
+    font-size: 14px;
+    color: #68756B;
+}
+
+.climate-item strong {
+    font-size: 20px;
+    color: #244B35;
+}
+
+.result-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.print-button {
+    padding: 12px 18px;
+    background: white;
+    border: 1px solid #CED7CA;
+    color: #244B35;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media(max-width: 950px) {
+    .result-kpis,
+    .result-detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    .sidebar,
+    .topbar,
+    .result-actions {
+        display: none;
+    }
+
+    .dashboard-layout {
+        display: block;
+    }
+
+    .dashboard-content {
+        padding: 0;
+    }
+
+    .result-primary {
+        color: #244B35;
+        background: white;
+        border: 1px solid #CED7CA;
+    }
+
+    .result-primary p {
+        color: #68756B;
+    }
+}
+
+
+/* Animated agricultural panorama */
+
+.agri-home-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 480px;
+    background: #244B35;
+}
+
+.agri-slideshow {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+}
+
+.agri-slide {
+    position: absolute;
+    inset: 0;
+    background-position: center;
+    background-size: cover;
+    opacity: 0;
+    animation: agriculturalSlide 24s infinite;
+}
+
+.slide-one {
+    background-image: url("../images/agriculture.jpg");
+    animation-delay: 0s;
+}
+
+.slide-two {
+    background-image: url("../images/cereals.jpg");
+    animation-delay: 6s;
+}
+
+.slide-three {
+    background-image: url("../images/orchard.jpg");
+    animation-delay: 12s;
+}
+
+.slide-four {
+    background-image: url("../images/oilseeds.jpg");
+    animation-delay: 18s;
+}
+
+.agri-home-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(15,40,24,.87),
+        rgba(15,40,24,.10)
+    );
+}
+
+@keyframes agriculturalSlide {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    5%, 25% {
+        opacity: 1;
+    }
+
+    30%, 100% {
+        opacity: 0;
+        transform: scale(1.06);
+    }
+}
+
+.agri-hero-content {
+    animation: heroEntrance 1s ease-out;
+}
+
+@keyframes heroEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.culture-card img {
+    transition: transform .7s ease;
+}
+
+.culture-card:hover img {
+    transform: scale(1.04);
+}
+
+.js-motion .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity .8s, transform .8s;
+}
+
+.js-motion .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .agri-slide {
+        animation: none;
+    }
+
+    .slide-one {
+        opacity: 1;
+    }
+
+    .js-motion .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+.admin-section {
+    margin-bottom: 25px;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+    gap: 15px;
+}
+
+.metric-item {
+    padding: 20px;
+    background: #F5F7F2;
+    border: 1px solid #DFE3DB;
+    border-radius: 7px;
+    overflow-wrap: anywhere;
+}
+
+.metric-item span {
+    display: block;
+    font-size: 11px;
+    color: #68756B;
+    margin-bottom: 12px;
+}
+
+.metric-item strong {
+    font-size: 22px;
+    color: #244B35;
+}
+
+.analysis-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.analysis-grid img {
+    display: block;
+    width: 100%;
+    border: 1px solid #E4E8DE;
+    border-radius: 7px;
+    background: white;
+}
+
+@media(max-width: 850px) {
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.management-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.management-grid a {
+    display: block;
+    background: #F5F7F2;
+    border: 1px solid #DFE3DB;
+    border-radius: 8px;
+    padding: 24px;
+    transition: transform .25s, box-shadow .25s;
+}
+
+.management-grid a:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(36,75,53,.12);
+}
+
+.management-grid span {
+    color: #81945C;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.management-grid h3 {
+    color: #244B35;
+    margin: 12px 0;
+}
+
+.management-grid p {
+    font-size: 13px;
+    color: #68756B;
+    line-height: 1.6;
+}
+
+@media(max-width:750px) {
+    .management-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.account-grid {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.account-summary {
+    text-align: center;
+    align-self: start;
+}
+
+.large-avatar {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: #E4EBDC;
+    color: #244B35;
+    display: grid;
+    place-items: center;
+    font-size: 40px;
+    font-weight: bold;
+    margin: 15px auto 25px;
+}
+
+.account-field {
+    margin-bottom: 24px;
+}
+
+.account-field small {
+    display: block;
+    font-size: 12px;
+    color: #68756B;
+    line-height: 1.6;
+    margin-top: 10px;
+}
+
+@media(max-width:850px) {
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+#morocco-map,
+#result-map {
+    background: #DCEAF0;
+}
+
+
+.city-label {
+    background: rgba(255,255,255,.9);
+    border: none;
+    box-shadow: none;
+    font-size: 11px;
+    font-weight: 600;
+    color: #244B35;
+}
+
+.city-label::before {
+    display: none;
+}
+
+.map-reset {
+    background: white;
+    color: #244B35;
+    border: 1px solid #CED7CA;
+    padding: 9px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#morocco-map,
+#result-map {
+    min-height: 420px;
+    background: #DCEAF0;
+}
+

@@ -1,0 +1,25 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+
+<h1>Historique des estimations</h1>
+
+<p class="subtitle" style="text-align:left">
+    Retrouvez les résultats de vos précédents scénarios agricoles.
+</p>
+
+<section class="content-panel">
+
+    <div class="panel-header">
+        <h2>Mes estimations</h2>
+
+        <a class="action-button" href="{% url 'prediction_create' %}">
+            Nouvelle estimation
+        </a>
+    </div>
+
+    {% include "predictions/table.html" %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,657 @@
+﻿:root {
+    --forest: #244B35;
+    --olive: #81945C;
+    --wheat: #C6A36B;
+    --cream: #F5F4EE;
+    --ink: #26332B;
+    --muted: #68756B;
+    --line: #DFE3DB;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--cream);
+}
+
+a {
+    color: var(--forest);
+    text-decoration: none;
+}
+
+.auth-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 100vh;
+}
+
+.auth-panel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 48px;
+}
+
+.auth-content {
+    width: 100%;
+    max-width: 400px;
+}
+
+.brand {
+    font-size: 23px;
+    font-weight: 750;
+    color: var(--forest);
+    letter-spacing: -1px;
+    margin-bottom: 45px;
+}
+
+.brand small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 5px;
+}
+
+h1 {
+    font-size: 36px;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 32px;
+    line-height: 1.6;
+}
+
+form label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+form input {
+    display: block;
+    width: 100%;
+    padding: 13px 14px;
+    font-size: 15px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: white;
+    outline: none;
+}
+
+form input:focus {
+    border-color: var(--forest);
+}
+
+.btn-primary {
+    width: 100%;
+    border: none;
+    padding: 15px;
+    border-radius: 5px;
+    background: var(--forest);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.btn-primary:hover {
+    background: #183825;
+}
+
+.auth-cover {
+    background:
+        linear-gradient(0deg, rgba(20,45,30,.8), transparent 80%),
+        url("../images/agriculture.jpg") center/cover;
+    background-color: var(--forest);
+    display: flex;
+    align-items: flex-end;
+    padding: 55px;
+    color: white;
+}
+
+.cover-title {
+    font-size: 42px;
+    max-width: 500px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.helptext {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.errorlist {
+    color: #a13737;
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-cover {
+        display: none;
+    }
+
+    .auth-panel {
+        padding: 30px;
+    }
+}
+
+/* Agricultural animated design */
+
+.auth-content {
+    background: #ffffff;
+    padding: 38px;
+    border-radius: 18px;
+    border: 1px solid #ffffff;
+    box-shadow:
+        0 25px 60px rgba(36,75,53,.12),
+        0 5px 15px rgba(36,75,53,.06);
+    animation: entrance 0.8s ease-out;
+}
+
+.auth-panel {
+    background: #F5F4EE;
+}
+
+.auth-cover {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #244B35;
+}
+
+.auth-cover::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+        linear-gradient(0deg, rgba(20,45,30,.85), transparent 80%),
+        url("../images/agriculture.jpg") center/cover;
+    animation: landscapeMotion 25s ease-in-out infinite alternate;
+}
+
+.auth-cover::after {
+    content: "";
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: #fff1b5;
+    box-shadow:
+        0 0 35px 18px rgba(255,218,125,.35),
+        0 0 100px 45px rgba(255,206,95,.18);
+    animation: sunlight 7s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.btn-primary {
+    box-shadow: 0 5px 0 #153624;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 0 #153624;
+}
+
+.btn-primary:active {
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #153624;
+}
+
+@keyframes sunlight {
+    0%, 100% {
+        transform: translate(0, 0) scale(1);
+        opacity: .75;
+    }
+    50% {
+        transform: translate(-12px, 8px) scale(1.12);
+        opacity: 1;
+    }
+}
+
+@keyframes landscapeMotion {
+    from { transform: scale(1); }
+    to { transform: scale(1.07); }
+}
+
+@keyframes entrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+
+/* Natural botanical authentication design */
+
+.auth-cover::after {
+    content: none;
+    display: none;
+    animation: none;
+}
+
+.auth-panel {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #F0F1E7;
+}
+
+.auth-panel::before,
+.auth-panel::after {
+    content: "";
+    position: absolute;
+    background: url("../images/olive-branch.svg") center/contain no-repeat;
+    pointer-events: none;
+    z-index: -1;
+    transform-origin: bottom center;
+}
+
+.auth-panel::before {
+    width: 330px;
+    height: 540px;
+    bottom: -90px;
+    left: -95px;
+    opacity: .30;
+    animation: plantSway 8s ease-in-out infinite;
+}
+
+.auth-panel::after {
+    width: 290px;
+    height: 470px;
+    bottom: -100px;
+    right: -95px;
+    opacity: .23;
+    animation: plantSway 10s ease-in-out infinite reverse;
+}
+
+.auth-content {
+    background: rgba(255,255,255,.96);
+    border-radius: 18px;
+    box-shadow: 0 20px 65px rgba(36,75,53,.13);
+}
+
+@keyframes plantSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .auth-panel::before,
+    .auth-panel::after {
+        animation: none;
+    }
+}
+
+
+/* ===== Full background panoramic auth ===== */
+
+body.auth-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(18, 38, 26, 0.48), rgba(18, 38, 26, 0.38)),
+        url("../images/agriculture.jpg") center center / cover no-repeat fixed;
+}
+
+.auth-layout {
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 42px 20px 20px;
+    position: relative;
+}
+
+.auth-cover {
+    display: none !important;
+}
+
+.auth-panel {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: transparent !important;
+    padding: 0;
+    position: relative;
+    overflow: visible;
+}
+
+.auth-panel::before,
+.auth-panel::after {
+    content: "";
+    position: absolute;
+    background: url("../images/olive-branch.svg") center/contain no-repeat;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .22;
+}
+
+.auth-panel::before {
+    width: 260px;
+    height: 420px;
+    left: -30px;
+    top: 120px;
+    transform: rotate(-10deg);
+}
+
+.auth-panel::after {
+    width: 230px;
+    height: 380px;
+    right: -20px;
+    top: 150px;
+    transform: rotate(8deg);
+}
+
+.auth-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 460px;
+    background: rgba(255,255,255,0.94);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 24px;
+    padding: 34px 32px 28px;
+    box-shadow:
+        0 30px 70px rgba(0,0,0,.20),
+        0 10px 24px rgba(36,75,53,.08);
+    animation: entrance 0.8s ease-out;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--forest);
+    letter-spacing: -0.8px;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.brand small {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 5px;
+    margin-top: 6px;
+    color: var(--olive);
+}
+
+h1 {
+    text-align: center;
+    color: var(--ink);
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 24px;
+    color: var(--muted);
+}
+
+form p {
+    margin-bottom: 16px;
+}
+
+form label {
+    margin-bottom: 7px;
+    color: var(--ink);
+}
+
+form input {
+    border-radius: 10px;
+    padding: 14px 15px;
+    border: 1px solid #d9e1d4;
+    background: rgba(255,255,255,.96);
+}
+
+form input:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 4px rgba(36,75,53,.08);
+}
+
+.btn-primary {
+    margin-top: 6px;
+    border-radius: 12px;
+    box-shadow: 0 5px 0 #153624;
+}
+
+.auth-footer {
+    margin-top: 18px;
+}
+
+.panorama-note {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #f2f2ec;
+    background: rgba(36, 75, 53, 0.50);
+    border: 1px solid rgba(255,255,255,0.18);
+    border-radius: 999px;
+    padding: 10px 18px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+.panorama-caption {
+    position: absolute;
+    left: 40px;
+    right: 40px;
+    bottom: 26px;
+    z-index: 1;
+    color: white;
+    text-align: center;
+}
+
+.panorama-caption h2 {
+    margin: 0 0 8px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.panorama-caption p {
+    margin: 0;
+    font-size: 15px;
+    opacity: .92;
+}
+
+@media (max-width: 900px) {
+    .auth-layout {
+        padding-top: 24px;
+    }
+
+    .auth-content {
+        max-width: 95%;
+        padding: 28px 22px 22px;
+    }
+
+    .panorama-caption {
+        left: 20px;
+        right: 20px;
+        bottom: 18px;
+    }
+
+    .panorama-caption h2 {
+        font-size: 24px;
+    }
+
+    .panorama-caption p {
+        font-size: 13px;
+    }
+
+    .auth-panel::before,
+    .auth-panel::after {
+        display: none;
+    }
+}
+
+
+/* Premium panoramic authentication */
+
+body.auth-page {
+    background:
+        linear-gradient(110deg, rgba(19,42,26,.25), rgba(19,42,26,.08)),
+        url("../images/agriculture.jpg") center/cover fixed no-repeat;
+    background-color: #244B35;
+}
+
+.auth-page .auth-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 100vh;
+    padding: 30px 20px;
+    gap: 25px;
+    overflow: hidden;
+}
+
+.auth-page .auth-content {
+    max-width: 430px;
+    background: rgba(255,255,255,.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,255,255,.65);
+    box-shadow: 0 20px 65px rgba(16,42,27,.22);
+    border-radius: 18px;
+    padding: 30px 34px;
+}
+
+.auth-page .brand {
+    margin-bottom: 22px;
+}
+
+.auth-page h1 {
+    font-size: 29px;
+    margin-top: 10px;
+}
+
+.auth-page .subtitle {
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.auth-page .panorama-caption {
+    position: static;
+    margin-top: auto;
+    padding: 20px;
+    text-shadow: 0 2px 8px rgba(0,0,0,.55);
+}
+
+.auth-page .panorama-note {
+    display: none;
+}
+
+.auth-field {
+    margin-bottom: 17px;
+}
+
+.auth-field label {
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.input-wrap {
+    position: relative;
+}
+
+.input-wrap input {
+    padding: 13px 42px 13px 42px;
+    border-radius: 7px;
+    background: rgba(255,255,255,.85);
+}
+
+.input-icon {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #73846A;
+    pointer-events: none;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #52664E;
+    padding: 4px;
+}
+
+.auth-page .btn-primary {
+    border-radius: 7px;
+    box-shadow: 0 5px 14px rgba(36,75,53,.19);
+}
+
+.auth-page .btn-primary:hover {
+    box-shadow: 0 7px 18px rgba(36,75,53,.25);
+}
+
+.auth-page .helptext,
+.auth-page .field-help {
+    font-size: 11px;
+    color: #52664E;
+    line-height: 1.5;
+}
+
+.auth-page .field-help ul {
+    padding-left: 16px;
+}
+
+.auth-page .errorlist {
+    background: #FCECEA;
+    border-left: 3px solid #B74C40;
+    padding: 10px 12px;
+    list-style: none;
+    border-radius: 4px;
+}
+
+@media(max-width: 600px) {
+    .auth-page .auth-content {
+        padding: 24px;
+    }
+    .auth-page .panorama-caption h2 {
+        font-size: 22px;
+    }
+}
+

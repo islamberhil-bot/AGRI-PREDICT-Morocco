@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Inscription | AGRI-PREDICT Morocco</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body class="auth-page">
+<div class="auth-layout">
+    <main class="auth-panel">
+        <div class="auth-content">
+            <div class="brand">
+                AGRI-PREDICT
+                <small>MOROCCO</small>
+            </div>
+
+            <h1>Créer un compte</h1>
+            <p class="subtitle">
+                Rejoignez votre espace agricole et commencez vos prédictions.
+            </p>
+
+            <form method="post">
+                {% csrf_token %}
+                {% include 'accounts/fields.html' %}
+                <button class="btn-primary" type="submit">
+                    S'inscrire
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Déjà inscrit ?
+                <a href="{% url 'login' %}">Se connecter</a>
+            </div>
+        </div>
+    </main>
+
+    <div class="panorama-caption">
+        <h2>Une vision claire de votre potentiel agricole.</h2>
+        <p>Anticipez les rendements, centralisez vos données et facilitez vos décisions.</p>
+        <div class="panorama-note">Interface agricole moderne • fond panoramique • accès rapide</div>
+    </div>
+</div>
+</body>
+</html>

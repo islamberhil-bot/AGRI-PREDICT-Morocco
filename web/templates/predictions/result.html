@@ -1,0 +1,278 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="result-heading">
+    <span class="editorial-label">VOTRE SCÉNARIO AGRICOLE</span>
+    <h1>Résultat de votre estimation</h1>
+    <p>
+        {{ crop_label }} · {{ prediction.province|capfirst }}
+        · Campagne {{ prediction.climate_reference_year }}
+    </p>
+</div>
+
+<div class="result-kpis">
+
+    <div class="result-primary">
+        <span>Rendement estimé</span>
+        <strong>
+            {{ prediction.predicted_yield_t_ha|floatformat:3 }}
+            <small>t/ha</small>
+        </strong>
+        <p>Production estimée par hectare.</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Production totale estimée</div>
+        <div class="stat-value">
+            {{ prediction.estimated_production_t|floatformat:2 }} t
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-label">Superficie agricole</div>
+        <div class="stat-value">
+            {{ prediction.area_ha|floatformat:2 }} ha
+        </div>
+    </div>
+
+</div>
+
+<div class="result-detail-grid">
+
+    <section class="content-panel">
+        <h2>Votre territoire agricole</h2>
+        <p>
+            {{ prediction.region }} —
+            {{ prediction.province|capfirst }}
+        </p>
+
+        {% if location %}
+        <div id="result-map"></div>
+        {% else %}
+        <p>Localisation indisponible.</p>
+        {% endif %}
+
+        <p class="map-note">
+            Localisation indicative de la province,
+            et non de votre parcelle exacte.
+        </p>
+    </section>
+
+    <section class="content-panel">
+        <h2>Conditions climatiques</h2>
+        <p>
+            Campagne historique
+            {{ prediction.climate_reference_year }}
+        </p>
+
+        {% if climate %}
+
+        <div class="climate-item">
+            <span>Précipitations cumulées</span>
+            <strong>{{ climate.rainfall|floatformat:1 }} mm</strong>
+        </div>
+
+        <div class="climate-item">
+            <span>Température moyenne</span>
+            <strong>{{ climate.temperature|floatformat:1 }} °C</strong>
+        </div>
+
+        <div class="climate-item">
+            <span>Humidité moyenne</span>
+            <strong>{{ climate.humidity|floatformat:1 }} %</strong>
+        </div>
+
+        <div class="climate-item">
+            <span>Jours de pluie</span>
+            <strong>{{ climate.rainy_days }} jours</strong>
+        </div>
+
+        <div class="climate-item">
+            <span>Jours secs</span>
+            <strong>{{ climate.dry_days }} jours</strong>
+        </div>
+
+        <div class="climate-item">
+            <span>Jours chauds</span>
+            <strong>{{ climate.hot_days }} jours</strong>
+        </div>
+
+        {% else %}
+        <p>Données climatiques indisponibles.</p>
+        {% endif %}
+
+    </section>
+
+</div>
+
+<div class="notice">
+    Cette estimation repose sur les conditions climatiques
+    historiques sélectionnées. La récolte réelle peut varier
+    selon le climat, le sol et les pratiques agricoles.
+    Il ne s'agit pas d'une prévision agronomique validée.
+</div>
+
+<div class="result-actions">
+    <a class="action-button"
+       href="{% url 'prediction_create' %}">
+        Nouvelle estimation
+    </a>
+
+    <a href="{% url 'prediction_history' %}">
+        Consulter mon historique
+    </a>
+
+    <button class="print-button" onclick="window.print()">
+        Imprimer le résultat
+    </button>
+</div>
+
+{% if location %}
+
+{{ location|json_script:"location-data" }}
+
+<link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+const locationData = JSON.parse(
+    document.getElementById("location-data").textContent
+);
+
+const coordinates = [
+    locationData.latitude,
+    locationData.longitude
+];
+
+const map = L.map("result-map").setView(coordinates, 9);
+
+
+fetch("{% static 'maps/agri-map.geojson' %}")
+    .then(response => {
+        if (!response.ok) throw new Error("Map unavailable");
+        return response.json();
+    })
+    .then(data => {
+
+        L.geoJSON(data, {
+            style: {
+                color: "#899A82",
+                weight: 1,
+                fillColor: "#D9E5C9",
+                fillOpacity: 1
+            }
+        }).addTo(map);
+
+        map.attributionControl.addAttribution("Natural Earth");
+
+    })
+    .catch(() => {
+        console.error("Local map unavailable");
+    });
+
+
+L.marker(coordinates).addTo(map);
+
+// Interactive city markers
+
+const cities = [
+    [34.0209, -6.8416, "Rabat"],
+    [33.5731, -7.5898, "Casablanca"],
+    [31.6295, -7.9811, "Marrakech"],
+    [34.0331, -5.0003, "Fes"],
+    [33.8935, -5.5473, "Meknes"],
+    [35.7595, -5.8340, "Tanger"],
+    [30.4278, -9.5981, "Agadir"],
+    [32.3373, -6.3498, "Beni Mellal"],
+    [31.9616, -6.5711, "Azilal"],
+    [34.2610, -6.5802, "Kenitra"],
+    [34.6814, -1.9086, "Oujda"],
+    [32.2994, -9.2372, "Safi"],
+    [30.9335, -6.9370, "Ouarzazate"],
+    [33.2316, -8.5007, "El Jadida"],
+    [35.5889, -5.3626, "Tetouan"],
+    [32.8811, -6.9063, "Khouribga"],
+    [31.5085, -9.7595, "Essaouira"],
+    [30.4703, -8.8769, "Taroudant"],
+    [28.9870, -10.0574, "Guelmim"],
+    [27.1536, -13.2033, "Laayoune"],
+    [23.6848, -15.9570, "Dakhla"]
+];
+
+const initialCenter = map.getCenter();
+const initialZoom = map.getZoom();
+
+map.setMinZoom(4);
+map.setMaxZoom(12);
+
+map.dragging.enable();
+map.scrollWheelZoom.enable();
+map.touchZoom.enable();
+map.doubleClickZoom.enable();
+
+if (!map.zoomControl) {
+    L.control.zoom({position: "topright"}).addTo(map);
+}
+
+const cityLayer = L.layerGroup().addTo(map);
+
+function displayCities() {
+
+    cityLayer.clearLayers();
+
+    cities.forEach(([lat, lon, name]) => {
+
+        if (
+            map.getZoom() < 7 &&
+            !["Rabat", "Casablanca", "Marrakech", "Fes",
+              "Agadir", "Tanger", "Oujda", "Laayoune",
+              "Dakhla"].includes(name)
+        ) return;
+
+        L.circleMarker([lat, lon], {
+            radius: 4,
+            color: "#244B35",
+            fillColor: "#244B35",
+            fillOpacity: 1,
+            pane: "markerPane"
+        })
+        .bindTooltip(name, {
+            permanent: true,
+            direction: "right",
+            className: "city-label"
+        })
+        .addTo(cityLayer);
+    });
+}
+
+displayCities();
+map.on("zoomend", displayCities);
+
+const resetControl = L.control({position: "topright"});
+
+resetControl.onAdd = function() {
+
+    const button = L.DomUtil.create("button", "map-reset");
+
+    button.type = "button";
+    button.textContent = "Recentrer";
+
+    L.DomEvent.disableClickPropagation(button);
+
+    button.onclick = () => {
+        map.setView(initialCenter, initialZoom);
+    };
+
+    return button;
+};
+
+resetControl.addTo(map);
+</script>
+
+{% endif %}
+
+{% endblock %}

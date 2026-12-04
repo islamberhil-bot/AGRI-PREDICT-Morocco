@@ -1,0 +1,53 @@
+﻿{% extends "base.html" %}
+
+{% block content %}
+
+<span class="editorial-label">ESPACE PERSONNEL</span>
+<h1>Mon compte</h1>
+<p>Gerez vos informations personnelles et votre securite.</p>
+
+<div class="account-grid">
+
+    <section class="content-panel account-summary">
+
+        <div class="large-avatar">
+            {{ user.username|first|upper }}
+        </div>
+
+        <h2>{{ user.username }}</h2>
+        <p>Membre depuis {{ user.date_joined|date:"d/m/Y" }}</p>
+
+        <a class="action-button"
+           href="{% url 'account_password' %}">
+            Changer mon mot de passe
+        </a>
+
+    </section>
+
+    <section class="content-panel">
+
+        <h2>Informations personnelles</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            {% for field in form %}
+            <div class="account-field">
+                {{ field.label_tag }}
+                {{ field }}
+                {{ field.errors }}
+            </div>
+            {% endfor %}
+
+            <button class="action-button" type="submit">
+                Enregistrer les modifications
+            </button>
+
+        </form>
+
+    </section>
+
+</div>
+
+{% endblock %}
