@@ -1,0 +1,16 @@
+**
+!Dockerfile
+!requirements-api.txt
+!api/
+!api/**
+!models/
+!models/production/
+!models/production/agri_predict_v1.joblib
+!models/feature_schema.json
+!data/
+!data/processed/
+!data/processed/agri_predict_dataset.csv
+!reports/
+!reports/evaluation/
+!reports/evaluation/final_metrics.json
+**/__pycache__

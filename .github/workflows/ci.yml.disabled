@@ -1,0 +1,28 @@
+name: AGRI-PREDICT CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restore dataset and test API
+        shell: powershell
+        run: |
+          & E:\AGRI-PREDICT-Morocco\.venv\Scripts\python.exe -m dvc pull
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & E:\AGRI-PREDICT-Morocco\.venv\Scripts\python.exe -m pytest tests/test_api.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Build Docker image
+        run: docker build -t agri-predict-api:ci .

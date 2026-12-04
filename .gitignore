@@ -1,0 +1,58 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Local services
+.prefect/
+mlflow.db
+mlruns/
+.metadata/
+
+# Environment and secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Raw and intermediate data
+data/raw/
+data/interim/
+data/processed/*
+!data/processed/agri_predict_dataset.csv
+
+# Trained models
+models/*
+!models/production/
+models/production/*
+!models/production/agri_predict_v1.joblib
+!models/feature_schema.json
+
+# IDE
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+.cache/
+
+# Local examples and nested project
+Example Workflows/
+AGRI-PREDICT-Morocco/
+
+# Additional data exclusions
+data/quarantine/
+data/metadata/
+reports/**/*.csv
+reports/**/*.html
+
+# Preserve DVC tracking files
+!data/processed/*.dvc
+!data/processed/.gitignore
+
+# Preserve DVC tracking files
+!data/processed/*.dvc
+!data/processed/.gitignore
