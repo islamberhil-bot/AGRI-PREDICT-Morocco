@@ -1,5 +1,6 @@
-﻿from pathlib import Path
+from pathlib import Path
 import json
+import os
 import joblib
 import pandas as pd
 import numpy as np
@@ -25,7 +26,10 @@ with open(ROOT / "models/feature_schema.json") as f:
 FEATURES = schema["features"]
 
 data = pd.read_csv(
-    ROOT / "data/processed/agri_predict_dataset.csv"
+    os.environ.get(
+        "AGRI_DATASET_PATH",
+        str(ROOT / "data/processed/agri_predict_dataset.csv")
+    )
 )
 
 with open(

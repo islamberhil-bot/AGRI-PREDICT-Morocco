@@ -1,0 +1,61 @@
+name: AGRI-PREDICT CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install -r requirements-api.txt
+          python -m pip install pytest httpx
+
+      - name: Generate synthetic test data
+        run: python tests/fixtures/generate_fixture.py
+
+      - name: Run automated API tests
+        env:
+          AGRI_DATASET_PATH: tests/fixtures/synthetic_dataset.csv
+          AGRI_CI_SYNTHETIC: "1"
+        run: python -m pytest tests/test_api.py -v
+
+      - name: Prepare Docker test dataset
+        run: |
+          mkdir -p data/processed
+          cp tests/fixtures/synthetic_dataset.csv data/processed/agri_predict_dataset.csv
+
+      - name: Build Docker image
+        run: docker build -t agri-predict-api:ci .
+
+      - name: Start API container
+        run: docker run -d --name agri-ci -p 127.0.0.1:8000:8000 agri-predict-api:ci
+
+      - name: Verify API health
+        run: |
+          curl --fail --retry 10 --retry-delay 3 --retry-connrefused http://localhost:8000/health
+
+      - name: Container logs
+        if: always()
+        run: docker logs agri-ci || true
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f agri-ci || true
