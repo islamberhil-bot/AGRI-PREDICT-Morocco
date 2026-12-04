@@ -56,3 +56,9 @@ reports/**/*.html
 # Preserve DVC tracking files
 !data/processed/*.dvc
 !data/processed/.gitignore
+
+# Generated reports
+reports/*
+!reports/evaluation/
+reports/evaluation/*
+!reports/evaluation/final_metrics.json
