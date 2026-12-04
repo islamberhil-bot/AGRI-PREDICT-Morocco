@@ -82,3 +82,5 @@ web/static/maps/countries.geojson
 .env
 .env.*
 
+
+tests/fixtures/synthetic_dataset.csv
